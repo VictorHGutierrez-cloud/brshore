@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial | Factorial & BR Shore</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js para gráficos (opcional) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #FF355E;
+            --color-secondary: #07A2AD;
+            --color-tertiary: #FFB940;
+            --color-dark: #25253D;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 450px;
+        }
+        
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 350px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 50vh;
+                max-height: 400px;
+            }
+        }
+        
+        .nav-link {
+            @apply px-3 py-2 rounded-md text-sm font-medium text-stone-600 hover:bg-stone-200 hover:text-stone-900 transition-colors;
+        }
+        
+        .nav-link.active {
+            @apply text-white hover:text-white;
+            background-color: var(--color-primary);
+        }
+        
+        .nav-link.active:hover {
+            background-color: #e02e52;
+        }
+        
+        .tab-link {
+            @apply px-4 py-2 text-lg font-medium rounded-t-lg transition-colors duration-200;
+        }
+        
+        .tab-link.active {
+            @apply border-b-4 text-white;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+        
+        .tab-link:not(.active) {
+            @apply text-stone-500 hover:text-stone-800;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- HERO SECTION / CTA INICIAL -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    BR Shore: organize recrutamento e elimine a dependência de correio.
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-white/90 font-medium mb-8">
+                    Automação completa de RH para empresas offshore começa aqui.
+                </p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#resumo" class="group relative px-8 py-4 bg-white text-stone-900 rounded-full font-bold text-lg shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300" style="color: var(--color-primary);">
+                    <span class="relative z-10">Ver Proposta Completa</span>
+                    <div class="absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 transition-opacity" style="background: linear-gradient(135deg, #FF355E 0%, #07A2AD 100%);"></div>
+                </a>
+                
+                <a href="#dores-solucoes" class="px-8 py-4 border-2 border-white text-white rounded-full font-bold text-lg hover:bg-white hover:text-stone-900 transition-all duration-300">
+                    Conhecer Soluções
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="mt-16 animate-bounce">
+                <a href="#resumo" class="flex flex-col items-center text-white/80 hover:text-white transition-colors">
+                    <span class="text-sm mb-2">Role para ver mais</span>
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEADER / NAVEGAÇÃO -->
+    <header class="bg-white backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-xl font-bold" style="color: var(--color-primary);">
+                        Factorial <span class="text-stone-600">& BR Shore</span>
+                    </h1>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-4 sm:items-center">
+                    <a href="#resumo" class="nav-link active" data-nav-link>Resumo</a>
+                    <a href="#dores-solucoes" class="nav-link" data-nav-link>Dores & Soluções</a>
+                    <a href="#custos" class="nav-link" data-nav-link>Custos</a>
+                    <a href="#escopo" class="nav-link" data-nav-link>Escopo & Cronograma</a>
+                    <a href="#proximos-passos" class="nav-link" data-nav-link>Próximos Passos</a>
+                </div>
+                
+                <!-- Menu Mobile -->
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-stone-500 hover:text-stone-800 hover:bg-stone-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-500">
+                        <span class="sr-only">Abrir menu principal</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Menu Mobile Expandido -->
+        <div class="sm:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#resumo" class="block nav-link active" data-nav-link>Resumo</a>
+                <a href="#dores-solucoes" class="block nav-link" data-nav-link>Dores & Soluções</a>
+                <a href="#custos" class="block nav-link" data-nav-link>Custos</a>
+                <a href="#escopo" class="block nav-link" data-nav-link>Escopo & Cronograma</a>
+                <a href="#proximos-passos" class="block nav-link" data-nav-link>Próximos Passos</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- SEÇÃO 1: RESUMO EXECUTIVO -->
+        <section id="resumo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Resumo Executivo e Impacto Financeiro</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta apresenta a solução Factorial para transformar a gestão de RH da BR Shore, 
+                organizando o caos do recrutamento via WhatsApp, eliminando a dependência de correio para assinaturas 
+                e automatizando a gestão de documentos para seus <strong>300 colaboradores</strong> espalhados pelo Brasil e exterior, 
+                trabalhando em áreas offshore, energias renováveis e instalação de fibra óptica.
+            </p>
+            
+            <!-- Cards de Destaque -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Investimento Mensal -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Investimento Mensal</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-primary);">R$ 2.000</p>
+                    <p class="text-sm text-stone-600 mt-2">Aproximado</p>
+                </div>
+                
+                <!-- Card 2: Documentos -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Módulo Documentos</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-secondary);">R$ 1.350</p>
+                    <p class="text-sm text-stone-600 mt-2">150 colaboradores × R$ 9/mês</p>
+                </div>
+                
+                <!-- Card 3: Recrutamento -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200 text-center">
+                    <h3 class="text-base font-medium text-stone-500 mb-2">Módulo Recrutamento</h3>
+                    <p class="text-5xl font-bold" style="color: var(--color-tertiary);">R$ 470-650</p>
+                    <p class="text-sm text-stone-600 mt-2">Valor fixo, vagas ilimitadas</p>
+                </div>
+            </div>
+            
+            <!-- Alerta sobre Situação Crítica -->
+            <div class="mt-8 bg-red-50 p-6 rounded-2xl shadow-lg border-l-4" style="border-color: var(--color-primary);">
+                <h3 class="text-xl font-bold mb-3" style="color: var(--color-primary);">⚠️ Situação Crítica: Caos no Recrutamento</h3>
+                <p class="text-stone-700 mb-2">
+                    A BR Shore recebe <strong>30 a 40 currículos por dia no WhatsApp</strong>, que Bárbara não consegue nem abrir. 
+                    Além disso, precisa conferir <strong>25 a 30 documentos por funcionário</strong>, e os colaboradores precisam 
+                    imprimir, assinar e enviar documentos por correio - processo que está se tornando impossível com o crescimento constante.
+                </p>
+                <p class="text-stone-700">
+                    A Factorial resolve isso com <strong>página de carreiras</strong> (elimina WhatsApp), <strong>assinatura eletrônica</strong> 
+                    (elimina correio) e <strong>organização automática de documentos</strong> (economiza horas de trabalho manual).
+                </p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: DORES E SOLUÇÕES -->
+        <section id="dores-solucoes" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Dores da BR Shore e Como Resolvemos</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Identificamos as principais dores da BR Shore e como a Factorial resolve cada uma delas de forma prática e eficiente.
+            </p>
+
+            <div class="space-y-6">
+                <!-- DOR 1: Caos no Recrutamento via WhatsApp -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">1</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Caos no Recrutamento via WhatsApp e E-mail</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Bárbara recebe 30 a 40 currículos por dia no WhatsApp, que não consegue nem abrir. 
+                                        Além disso, recebe por e-mail compartilhado e em grupos de WhatsApp internos com diretores 
+                                        e equipe operacional. Não há organização, triagem ou filtro - tudo chega desorganizado.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Impossibilidade de processar todos os currículos, perda de candidatos 
+                                        qualificados, desperdício de tempo e sobrecarga da equipe de RH.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Página de carreiras profissional - substitui WhatsApp e e-mail</li>
+                                        <li>• Triagem automatizada com IA - filtra candidatos por requisitos</li>
+                                        <li>• Integração com LinkedIn para vagas técnicas</li>
+                                        <li>• Sistema de indicações internas estruturado</li>
+                                        <li>• Banco de candidatos organizado e pesquisável</li>
+                                        <li>• Redução de 90% do tempo gasto em triagem manual</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 2: Dependência de Correio para Assinaturas -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">2</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Dependência de Correio para Assinatura de Documentos</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Funcionários espalhados pelo Brasil inteiro e até no exterior precisam imprimir documentos, 
+                                        assinar fisicamente e enviar por correio. Processo lento, caro e sujeito a extravios. 
+                                        Com o crescimento constante da empresa, isso está se tornando impossível.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Atrasos no processo de admissão, custos elevados com correio, 
+                                        risco de extravio de documentos importantes e impossibilidade de escalar o processo.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Assinatura eletrônica com validade jurídica</li>
+                                        <li>• Assinatura pelo celular - de qualquer lugar do Brasil ou exterior</li>
+                                        <li>• Eliminação completa do uso de correio</li>
+                                        <li>• Processo de admissão 100% digital</li>
+                                        <li>• Redução de custos e tempo de processo</li>
+                                        <li>• Rastreabilidade completa de assinaturas</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 3: Desorganização de Documentos -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">3</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Desorganização e Volume de Documentos</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Bárbara precisa conferir 25 a 30 documentos por funcionário (documentos pessoais, qualificações, 
+                                        certificados IRATA, Terriute, CBSP, etc.). Colaboradores enviam documentos em imagem, precisando 
+                                        converter para PDF. Cada cliente (Petrobras, Subsea, etc.) tem sua própria listagem de documentos.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Trabalho manual massivo, risco de perda de documentos, dificuldade 
+                                        em localizar documentos específicos e tempo excessivo gasto em organização.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Organização automática em pastas específicas (IRATA, Terriute, etc.)</li>
+                                        <li>• Solicitação de documentos com prazos e notificações automáticas</li>
+                                        <li>• Aceita PDF, imagem e converte automaticamente</li>
+                                        <li>• Controle de vencimentos com alertas automáticos</li>
+                                        <li>• Busca rápida por qualquer documento</li>
+                                        <li>• Redução de 80% do tempo em organização manual</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 4: Validação de Certificados -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">4</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Validação Manual de Certificados</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Necessidade de validar certificados IRATA (no site Irata Brasil) e Terriute (no site Relium Técnico) 
+                                        manualmente. Já houve situações onde documentos pareciam falsos mas eram verdadeiros (problema de imagem), 
+                                        e vice-versa. Validação é essencial para garantir segurança.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Trabalho manual repetitivo, risco de aceitar certificados falsos ou rejeitar 
+                                        certificados válidos, e necessidade de conhecimento específico para identificar falsificações.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Organização de certificados em pastas específicas</li>
+                                        <li>• Controle de vencimentos com alertas automáticos</li>
+                                        <li>• Histórico completo de validações</li>
+                                        <li>• Integração futura com portais de validação (a validação manual continua necessária, mas organizada)</li>
+                                        <li>• Rastreabilidade completa de todos os certificados</li>
+                                        <li>• Redução de erros por organização e controle</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOR 5: Envio de Documentos para Clientes -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <div class="flex items-start mb-4">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white font-bold mr-4" style="background-color: var(--color-primary);">5</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-stone-900 mb-3">Envio de Documentos Trabalhistas para Clientes</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Coluna da Dor -->
+                                <div class="bg-red-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-primary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Dor:</h4>
+                                    <p class="text-stone-700 text-sm mb-2">
+                                        Bárbara passa 2 dias inteiros apenas enviando documentos trabalhistas para clientes. 
+                                        Cada cliente tem sua própria plataforma (Petrobras, Subsea, etc.) e não aceita e-mail - 
+                                        precisa ser no sistema deles. Cada sistema é diferente e o processo é muito trabalhoso.
+                                    </p>
+                                    <p class="text-stone-700 text-sm">
+                                        <strong>Impacto:</strong> Perda de 2 dias inteiros por mês em trabalho manual repetitivo, 
+                                        impossibilidade de focar em atividades estratégicas e sobrecarga da equipe.
+                                    </p>
+                                </div>
+                                
+                                <!-- Coluna da Solução -->
+                                <div class="bg-green-50 p-4 rounded-lg border-l-4" style="border-color: var(--color-secondary);">
+                                    <h4 class="font-semibold text-stone-800 mb-2">Como resolvemos:</h4>
+                                    <ul class="text-stone-700 text-sm space-y-1">
+                                        <li>• Organização completa de documentos em um só lugar</li>
+                                        <li>• Busca rápida por colaborador ou tipo de documento</li>
+                                        <li>• Exportação facilitada de documentos necessários</li>
+                                        <li>• Redução drástica do tempo de localização</li>
+                                        <li>• Organização por cliente/projeto quando necessário</li>
+                                        <li>• Redução de 70% do tempo gasto em envios</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: CUSTOS -->
+        <section id="custos" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Estrutura de Custos da Factorial</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Nossa precificação é transparente e flexível. O módulo de recrutamento é valor fixo (independente de vagas), 
+                e o módulo de documentos pode ser ajustado conforme contratos intermitentes.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Gráfico de Custos (Opcional) -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold text-center mb-6">Composição do Custo Mensal</h3>
+                    <div class="chart-container-sm">
+                        <canvas id="priceBreakdownChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Cards de Informação -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Custo Total Mensal</h3>
+                        <p class="text-3xl font-bold text-stone-800">R$ 2.000</p>
+                        <p class="text-sm text-stone-600">Aproximado</p>
+                    </div>
+                    
+                    <div class="text-white p-6 rounded-2xl shadow-lg" style="background-color: var(--color-primary);">
+                        <h3 class="text-lg font-medium mb-2" style="color: #f0f9ff;">Recrutamento</h3>
+                        <p class="text-4xl font-bold">R$ 470-650</p>
+                        <p class="text-lg font-medium" style="color: #f0f9ff;">Vagas ilimitadas</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-lg font-medium text-stone-500 mb-2">Modelo Flexível</h3>
+                        <p class="text-xl font-bold text-stone-800">Por Colaborador</p>
+                        <p class="text-sm text-stone-600">Ajuste conforme intermitentes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalhamento de Custos -->
+            <div class="mt-8 bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                <h3 class="text-xl font-bold mb-4 text-center" style="color: var(--color-primary);">Detalhamento de Custos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <!-- Item de Custo 1 -->
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Módulo de Documentos (150 colaboradores)</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">R$ 1.350</span>
+                        </div>
+                        
+                        <!-- Detalhamento -->
+                        <div class="p-3 bg-stone-50 rounded-lg">
+                            <p class="text-xs text-stone-600 mb-1">Inclui: Assinatura eletrônica, organização em pastas, controle de vencimentos, modelos personalizados, exportação para contabilidade</p>
+                            <p class="text-sm font-medium text-stone-700">R$ 9 × 150 colaboradores</p>
+                        </div>
+                        
+                        <!-- Item de Custo 2 -->
+                        <div class="flex justify-between items-center p-3 bg-stone-50 rounded-lg">
+                            <span class="font-medium text-stone-700">Módulo de Recrutamento</span>
+                            <span class="font-bold" style="color: var(--color-secondary);">R$ 470-650</span>
+                        </div>
+                        
+                        <!-- Detalhamento Recrutamento -->
+                        <div class="p-3 bg-stone-50 rounded-lg">
+                            <p class="text-xs text-stone-600 mb-1">Inclui: Página de carreiras, triagem com IA, integração LinkedIn, indicações internas, banco de candidatos, vagas ilimitadas</p>
+                            <p class="text-sm font-medium text-stone-700">Valor fixo (independente de vagas)</p>
+                        </div>
+                        
+                        <!-- Total -->
+                        <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg border-2" style="border-color: var(--color-secondary);">
+                            <span class="font-bold text-stone-800">Total mensal aproximado:</span>
+                            <span class="font-bold text-2xl" style="color: var(--color-secondary);">R$ 2.000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Box de Flexibilidade -->
+                        <div class="p-4 rounded-lg bg-green-50 border-l-4" style="border-color: var(--color-secondary);">
+                            <p class="font-semibold text-stone-800 mb-1">Flexibilidade para Contratos Intermitentes:</p>
+                            <p class="text-sm text-stone-600">Possibilidade de ajustar base de colaboradores conforme necessidade, sem amarração para volumes maiores</p>
+                        </div>
+                        
+                        <!-- Box de Economia -->
+                        <div class="p-4 rounded-lg" style="background-color: #f0f9ff; border: 2px solid var(--color-primary);">
+                            <p class="text-sm font-semibold text-stone-800 mb-2">Economia de Tempo:</p>
+                            <ul class="text-sm text-stone-600 space-y-1">
+                                <li>• Elimina 2 dias/mês em envios para clientes</li>
+                                <li>• Reduz 90% do tempo em triagem de currículos</li>
+                                <li>• Reduz 80% do tempo em organização de documentos</li>
+                                <li>• Elimina tempo gasto com correio e conversão de PDFs</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Box de ROI -->
+                        <div class="p-4 rounded-lg bg-yellow-50 border-l-4" style="border-color: var(--color-tertiary);">
+                            <p class="font-semibold text-stone-800 mb-2">Retorno sobre Investimento:</p>
+                            <p class="text-sm text-stone-600">Com a economia de tempo, o investimento se paga rapidamente. Bárbara e equipe poderão focar em atividades estratégicas ao invés de trabalho manual repetitivo.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Observações Importantes -->
+                <div class="mt-6 p-4 bg-yellow-50 border-l-4 rounded-lg" style="border-color: var(--color-tertiary);">
+                    <p class="text-sm font-semibold text-stone-800 mb-2">Observações Importantes:</p>
+                    <ul class="text-sm text-stone-600 space-y-1">
+                        <li>• Módulo de recrutamento: valor fixo (R$ 470-650/mês) independente do número de vagas. Você pode ter mil vagas abertas e o valor será o mesmo</li>
+                        <li>• Módulo de documentos: R$ 9 por colaborador/mês. Base sugerida de 150 colaboradores (R$ 1.350), com flexibilidade para ajustar conforme contratos intermitentes</li>
+                        <li>• Possibilidade de acesso compartilhado para outros setores (operacional, compras, etc.) conforme necessidade</li>
+                        <li>• Validação de certificados IRATA e Terriute continua sendo manual (nos sites oficiais), mas a organização e controle são automatizados</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: ESCOPO E CRONOGRAMA -->
+        <section id="escopo" class="scroll-mt-20 mb-16">
+            <h2 class="text-3xl font-bold tracking-tight text-stone-900 mb-4">Escopo & Cronograma de Implementação</h2>
+            <p class="text-lg text-stone-600 mb-8">
+                Esta proposta inclui módulos específicos para resolver as dores da BR Shore: recrutamento organizado e gestão completa de documentos.
+            </p>
+            
+            <!-- Tabs de Navegação -->
+            <div class="border-b border-stone-300 mb-6">
+                <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+                    <button class="tab-link active" data-tab-target="#tab-modulos">Módulos Incluídos</button>
+                    <button class="tab-link" data-tab-target="#tab-detalhado">Descritivo Detalhado</button>
+                    <button class="tab-link" data-tab-target="#tab-cronograma">Cronograma Executivo</button>
+                </nav>
+            </div>
+
+            <!-- Tab 1: Módulos Incluídos -->
+            <div id="tab-modulos" class="tab-panel">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Módulo: Recrutamento -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Recrutamento</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Página de carreiras</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Triagem com IA</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Integração LinkedIn</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Indicações internas</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Vagas ilimitadas</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Assinatura Eletrônica -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Assinatura Eletrônica</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Validade jurídica</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Pelo celular</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>De qualquer lugar</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Elimina correio</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Rastreabilidade</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Gestão de Documentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Gestão de Documentos</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Organização em pastas</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Controle de vencimentos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Alertas automáticos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Busca rápida</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Armazenamento seguro</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Onboarding Digital -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Onboarding Digital</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Solicitação de documentos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Prazos e notificações</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Tarefas digitais</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Processo estruturado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Redução de tempo</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Modelos Personalizados -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Modelos Personalizados</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>EPIs e contratos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Preenchimento automático</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Envio em massa</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Personalização por cargo</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Economia de tempo</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Módulo: Exportação para Contabilidade -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-stone-200">
+                        <h4 class="text-xl font-bold mb-3 text-center" style="color: var(--color-primary);">Exportação Contabilidade</h4>
+                        <ul class="space-y-2 text-stone-600">
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Relatórios prontos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Dados completos</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Formato adequado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Envio facilitado</li>
+                            <li class="flex items-start"><span class="mr-2" style="color: var(--color-primary);">✓</span>Redução de retrabalho</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Descritivo Detalhado -->
+            <div id="tab-detalhado" class="tab-panel hidden">
+                <div class="space-y-8">
+                    <!-- Recrutamento Detalhado -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Módulo de Recrutamento</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Solução completa para organizar o caos do recrutamento:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Página de Carreiras Profissional</h4>
+                                        <p class="text-stone-600 text-sm">Substitui completamente o recebimento de currículos por WhatsApp e e-mail. Candidatos se cadastram diretamente na página, sem necessidade de login. Você pode criar vagas específicas (Offshore Rio, Offshore Salvador, etc.) e compartilhar links.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Triagem Automatizada com IA</h4>
+                                        <p class="text-stone-600 text-sm">Sistema filtra candidatos automaticamente baseado nos requisitos da vaga (ex: IRATA nível 3, experiência offshore, disponibilidade para 15 dias, etc.). Você recebe apenas os candidatos mais adequados, eliminando 90% do trabalho de triagem manual.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Integração com LinkedIn</h4>
+                                        <p class="text-stone-600 text-sm">Para vagas técnicas (engenheiros, etc.), o sistema conecta automaticamente com LinkedIn, facilitando o recrutamento de profissionais qualificados.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Sistema de Indicações Internas</h4>
+                                        <p class="text-stone-600 text-sm">Colaboradores podem indicar candidatos de forma estruturada, eliminando grupos de WhatsApp desorganizados. As indicações também passam pela triagem com IA.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Banco de Candidatos Organizado</h4>
+                                        <p class="text-stone-600 text-sm">Todos os candidatos ficam organizados em um banco pesquisável. Você pode buscar por palavras-chave (ex: "cordas", "IRATA", "offshore") e encontrar candidatos rapidamente.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Vagas Ilimitadas</h4>
+                                        <p class="text-stone-600 text-sm">O módulo de recrutamento tem valor fixo (R$ 470-650/mês) independente do número de vagas. Você pode ter mil vagas abertas e o valor será o mesmo.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gestão de Documentos Detalhada -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                        <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Gestão de Documentos</h3>
+                        <div class="prose max-w-none">
+                            <p class="text-lg text-stone-700 mb-6">
+                                <strong>Solução completa para organizar 25-30 documentos por funcionário:</strong>
+                            </p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Organização Automática em Pastas</h4>
+                                        <p class="text-stone-600 text-sm">Documentos organizados automaticamente em pastas específicas (IRATA, Terriute, CBSP, documentos pessoais, etc.). Facilita localização e controle.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Solicitação com Prazos</h4>
+                                        <p class="text-stone-600 text-sm">Sistema permite solicitar documentos específicos com prazos definidos. Se o colaborador não enviar até a data, aparece tarefa pendente e você recebe notificação.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Aceita Múltiplos Formatos</h4>
+                                        <p class="text-stone-600 text-sm">Sistema aceita PDF, imagem (JPG, PNG) e converte automaticamente quando necessário. Elimina trabalho manual de conversão.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Controle de Vencimentos</h4>
+                                        <p class="text-stone-600 text-sm">Sistema controla vencimentos de certificados (IRATA, Terriute, ASO, etc.) e envia alertas automáticos antes do vencimento, evitando que colaboradores trabalhem com documentos vencidos.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Busca Rápida</h4>
+                                        <p class="text-stone-600 text-sm">Busca rápida por qualquer documento, colaborador ou tipo de certificado. Facilita envio de documentos para clientes, reduzindo o tempo de 2 dias para horas.</p>
+                                    </div>
+                                    <div class="border-l-4 pl-4" style="border-color: var(--color-primary);">
+                                        <h4 class="font-semibold text-stone-800">Modelos Personalizados</h4>
+                                        <p class="text-stone-600 text-sm">Criação de modelos de documentos (EPIs, contratos, etc.) que são preenchidos automaticamente com dados do colaborador. Envio em massa personalizado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Cronograma Executivo -->
+            <div id="tab-cronograma" class="tab-panel hidden">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-stone-200">
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-primary);">Cronograma de Implementação</h3>
+                    <ol class="relative border-l border-stone-300">
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">1</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Envio da Proposta</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Imediato</time>
+                            <p class="text-base font-normal text-stone-600">Envio da proposta detalhada com valores e funcionalidades por e-mail.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">2</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Análise e Apresentação Interna</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Conforme disponibilidade</time>
+                            <p class="text-base font-normal text-stone-600">Bárbara apresenta a proposta para os diretores. Período para análise e aprovação interna.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">3</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Fechamento do Contrato</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Após aprovação</time>
+                            <p class="text-base font-normal text-stone-600">Assinatura do contrato e início da trilha de implementação com especialista dedicado.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">4</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Trilha de Implementação</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Conforme cronograma acordado</time>
+                            <p class="text-base font-normal text-stone-600">Implementação completa com especialista dedicado, incluindo: configuração da página de carreiras, criação de modelos de documentos, organização de pastas, treinamentos para Bárbara, Lucas e Taís, e go-live.</p>
+                        </li>
+                        
+                        <li class="mb-10 ml-6">
+                            <span class="absolute flex items-center justify-center w-6 h-6 bg-teal-200 rounded-full -left-3 ring-8 ring-white">
+                                <span class="text-teal-700">5</span>
+                            </span>
+                            <h3 class="flex items-center mb-1 text-lg font-semibold text-stone-900">Go-Live e Acompanhamento</h3>
+                            <time class="block mb-2 text-sm font-normal leading-none text-stone-500">Pós-implementação</time>
+                            <p class="text-base font-normal text-stone-600">Acompanhamento contínuo com gerente de contas sênior dedicado para garantir sucesso da implementação, suporte contínuo e ajustes conforme necessidade.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 5: PRÓXIMOS PASSOS -->
+        <section id="proximos-passos" class="scroll-mt-20">
+            <div class="p-8 rounded-2xl shadow-2xl text-center" style="background-color: var(--color-primary);">
+                <h2 class="text-3xl font-bold text-white mb-4">Próximos Passos</h2>
+                <p class="text-lg mb-6 max-w-3xl mx-auto" style="color: #f0f9ff;">
+                    A proposta está pronta para ser apresentada aos diretores. Todos os detalhes e valores estão discriminados 
+                    para facilitar a aprovação interna.
+                </p>
+                
+                <!-- Card de Investimento -->
+                <div class="bg-white p-6 rounded-xl max-w-xl mx-auto">
+                    <h3 class="text-base font-medium text-stone-500 mb-1">Investimento Mensal</h3>
+                    <p class="text-3xl font-bold" style="color: var(--color-primary);">R$ 2.000</p>
+                    <p class="text-lg text-stone-700 mt-2">Documentos (R$ 1.350) + Recrutamento (R$ 470-650)</p>
+                    <p class="text-sm text-stone-600 mt-2">Base de 150 colaboradores | Recrutamento com vagas ilimitadas</p>
+                </div>
+                
+                <!-- Pessoas Envolvidas -->
+                <div class="mt-6 text-white">
+                    <p class="text-sm mb-2">Pessoas envolvidas no processo:</p>
+                    <p class="text-sm">Bárbara Alves (Responsável RH) • Diretores • Lucas e Taís (Equipe RH) • Victor Gutierrez (Factorial - Gerente de Expansão)</p>
+                </div>
+                
+                <!-- Informações Adicionais -->
+                <div class="mt-6 text-white text-sm">
+                    <p class="mb-2">📅 Proposta pronta para apresentação aos diretores</p>
+                    <p class="mb-2">💡 Flexibilidade para contratos intermitentes</p>
+                    <p>🚀 Recrutamento com vagas ilimitadas por valor fixo</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 mt-12 border-t border-stone-200">
+        <p class="text-sm text-stone-500">Proposta Confidencial | Factorial & BR Shore</p>
+    </footer>
+
+    <!-- SCRIPTS JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // GRÁFICO DE CUSTOS
+            const currencyFormat = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            const breakdownCtx = document.getElementById('priceBreakdownChart');
+            if (breakdownCtx) {
+                new Chart(breakdownCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Documentos (R$ 1.350)', 'Recrutamento (R$ 650)'],
+                        datasets: [{
+                            label: 'Custo Mensal',
+                            data: [1350, 650],
+                            backgroundColor: ['#FF355E', '#07A2AD'],
+                            borderColor: ['#FF355E', '#07A2AD'],
+                            borderWidth: 2,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.label}: ${currencyFormat(context.parsed)}`
+                                }
+                            },
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 15,
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // TABS
+            const tabLinks = document.querySelectorAll('[data-tab-target]');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            
+            tabLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const target = document.querySelector(link.dataset.tabTarget);
+                    
+                    tabPanels.forEach(panel => panel.classList.add('hidden'));
+                    
+                    if (target) {
+                        target.classList.remove('hidden');
+                    }
+                    
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // NAVEGAÇÃO E MENU MOBILE
+            const navLinks = document.querySelectorAll('[data-nav-link]');
+            const sections = document.querySelectorAll('section');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        if (mobileMenuButton) {
+                            mobileMenuButton.querySelectorAll('svg').forEach(svg => svg.classList.toggle('hidden'));
+                        }
+                    }
+                });
+            });
+
+            // Smooth scroll para links do hero
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#' && href !== '') {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const headerOffset = 80;
+                            const elementPosition = target.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // SCROLL SPY
+            const observerOptions = { 
+                root: null, 
+                rootMargin: '0px', 
+                threshold: 0.4 
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            const href = link.getAttribute('href');
+                            link.classList.toggle('active', href === `#${id}`);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
+
+
